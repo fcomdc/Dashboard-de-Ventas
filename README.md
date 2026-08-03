@@ -1,7 +1,7 @@
 
 Dashboard interactivo de ventas ejecutivas con Data Warehouse en modelo estrella (Kimball)
 
-================================================================================
+
 📋 ÍNDICE
 ================================================================================
 
@@ -157,7 +157,7 @@ PRERREQUISITOS:
    - Distribución: Ventas por territorio
    - Clientes: Ranking de los 15 principales clientes corporativos (B2B) y de compra directa (B2C)
 
-================================================================================
+
  VISTA PREVIA DEL DASHBOARD
 ================================================================================
 
@@ -195,14 +195,6 @@ Contraseña     | w8ii6zmztb
 CADENA DE CONEXIÓN COMPLETA:
 workstation id=Adventure2025Fran.mssql.somee.com;packet size=4096;user id=francisco_md_c_SQLLogin_1;pwd=w8ii6zmztb;data source=Adventure2025Fran.mssql.somee.com;persist security info=False;initial catalog=Adventure2025Fran;TrustServerCertificate=True
 
-================================================================================
- CONTACTO
-================================================================================
-
-- Autor: Francisco M.D.
-- GitHub: https://github.com/tu-usuario
-- LinkedIn: https://linkedin.com/in/tu-perfil
-- Email: tu-email@ejemplo.com
 
 ================================================================================
  NOTAS IMPORTANTES
