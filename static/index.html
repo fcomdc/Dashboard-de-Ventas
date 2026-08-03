@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AdventureWorks - Panel de Ventas Ejecutivo</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Navegación de la Barra Lateral -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-logo">AG</div>
+          <div class="brand-text">
+            <h2>AdventureDWH</h2>
+            <span>Inteligencia de Ventas</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-menu">
+          <a href="#geography" class="menu-item active" id="tab-geo">
+            <svg
+              class="menu-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+              <path d="M2 12h20" />
+            </svg>
+            <span>Rendimiento Geográfico</span>
+          </a>
+          <a href="#products" class="menu-item" id="tab-prod">
+            <svg
+              class="menu-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+              />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+            <span>Productos y Tendencias</span>
+          </a>
+          <a href="#salespersons" class="menu-item" id="tab-sales">
+            <svg
+              class="menu-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Vendedores y Clientes</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-profile">
+            <div class="user-avatar">F</div>
+            <div class="user-info">
+              <h4>Francisco Medina</h4>
+              <span>Administrador</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Área de Contenido Principal -->
+      <main class="main-content">
+        <!-- Encabezado -->
+        <header class="header">
+          <div class="header-title">
+            <h1 id="page-title">Rendimiento Geográfico y por Tienda</h1>
+            <p class="subtitle" id="page-subtitle">
+              Monitoreo de ingresos y distribución física de ventas
+            </p>
+          </div>
+          <div class="header-controls">
+            <div class="filter-group">
+              <label for="country-filter">País:</label>
+              <select id="country-filter" class="filter-select">
+                <option value="all">Todos los Países</option>
+              </select>
+            </div>
+            <div class="date-badge">
+              <span class="pulse-dot"></span>
+              <span id="current-date-text">Datos Activos: Junio 2008</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Sección de KPIs Globales -->
+        <section class="kpis-section">
+          <div class="kpi-card">
+            <div class="kpi-icon sales-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </div>
+            <div class="kpi-data">
+              <span>Ingresos Totales</span>
+              <h3 id="kpi-sales">$0.00</h3>
+              <small class="trend positive">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  class="trend-icon"
+                >
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+                +12.4% vs mes anterior
+              </small>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon volume-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                />
+              </svg>
+            </div>
+            <div class="kpi-data">
+              <span>Productos Vendidos</span>
+              <h3 id="kpi-volume">0</h3>
+              <small class="trend positive">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  class="trend-icon"
+                >
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+                +8.1% vs mes anterior
+              </small>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon orders-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+            </div>
+            <div class="kpi-data">
+              <span>Órdenes Procesadas</span>
+              <h3 id="kpi-orders">0</h3>
+              <small class="trend positive">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  class="trend-icon"
+                >
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+                32 Activas
+              </small>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon customers-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+              </svg>
+            </div>
+            <div class="kpi-data">
+              <span>Clientes Activos</span>
+              <h3 id="kpi-customers">0</h3>
+              <small class="trend neutral">Establecido</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contenedores de Vistas Dinámicas -->
+        <div class="view-container">
+          <!-- VISTA 1: Geografía y Tiendas -->
+          <div id="view-geography" class="view-pane active">
+            <div class="grid-2-columns">
+              <!-- Gráfico de Ingresos por País/Región -->
+              <div class="dashboard-card chart-card">
+                <div class="card-header">
+                  <h3>Ingresos por Territorio</h3>
+                  <span class="card-subtitle"
+                    >Comparativo de ventas por País y Región</span
+                  >
+                </div>
+                <div class="chart-container">
+                  <canvas id="chart-geo-revenue"></canvas>
+                </div>
+              </div>
+
+              <!-- Gráfico de Volumen por País/Región -->
+              <div class="dashboard-card chart-card">
+                <div class="card-header">
+                  <h3>Volumen de Productos Vendidos</h3>
+                  <span class="card-subtitle"
+                    >Cantidad de artículos distribuidos geográficamente</span
+                  >
+                </div>
+                <div class="chart-container">
+                  <canvas id="chart-geo-volume"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tabla de Rendimiento de Tiendas -->
+            <div class="dashboard-card table-card">
+              <div class="card-header">
+                <h3>Rendimiento por Tienda / Establecimiento</h3>
+                <span class="card-subtitle"
+                  >Detalle de ingresos acumulados y volumen de compra por
+                  cliente corporativo</span
+                >
+              </div>
+              <div class="table-container">
+                <table id="table-store-sales">
+                  <thead>
+                    <tr>
+                      <th>Posición</th>
+                      <th>Tienda / Empresa</th>
+                      <th>Región / Estado</th>
+                      <th>País</th>
+                      <th>Productos Vendidos</th>
+                      <th>Total de Ingresos</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Los registros de la tabla se cargan dinámicamente -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- VISTA 2: Productos y Tendencias -->
+          <div id="view-products" class="view-pane">
+            <div class="grid-2-columns">
+              <!-- Distribución por Categorías -->
+              <div class="dashboard-card chart-card">
+                <div class="card-header">
+                  <h3>Distribución por Categorías</h3>
+                  <span class="card-subtitle"
+                    >Participación de ingresos por categoría de producto</span
+                  >
+                </div>
+                <div class="chart-container flex-center">
+                  <canvas id="chart-product-categories"></canvas>
+                </div>
+              </div>
+
+              <!-- Productos Más Vendidos -->
+              <div class="dashboard-card chart-card">
+                <div class="card-header">
+                  <h3>Top 10 Productos Más Vendidos</h3>
+                  <span class="card-subtitle"
+                    >Productos líderes en volumen de ventas</span
+                  >
+                </div>
+                <div class="chart-container">
+                  <canvas id="chart-top-products"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tabla de detalles de categorías -->
+            <div class="dashboard-card table-card">
+              <div class="card-header">
+                <h3>Rendimiento de Categorías y Subcategorías</h3>
+                <span class="card-subtitle"
+                  >Apertura del catálogo y facturación correspondiente</span
+                >
+              </div>
+              <div class="table-container">
+                <table id="table-category-performance">
+                  <thead>
+                    <tr>
+                      <th>Categoría</th>
+                      <th>Subcategoría</th>
+                      <th>Unidades Vendidas</th>
+                      <th>Ingresos Totales</th>
+                      <th>Precio Promedio Unitario</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Filas dinámicas -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- VISTA 3: Vendedores y Clientes -->
+          <div id="view-salespersons" class="view-pane">
+            <div class="grid-2-columns">
+              <!-- Leaderboard de Vendedores -->
+              <div class="dashboard-card leaderboard-card">
+                <div class="card-header">
+                  <h3>Leaderboard de Vendedores</h3>
+                  <span class="card-subtitle"
+                    >Clasificación por total de ingresos de ventas
+                    asignadas</span
+                  >
+                </div>
+                <div class="leaderboard-list" id="salesperson-list">
+                  <!-- Se carga dinámicamente con avatares personalizados -->
+                </div>
+              </div>
+
+              <!-- Gráfico de Ventas por Territorio -->
+              <div class="dashboard-card chart-card">
+                <div class="card-header">
+                  <h3>Ventas por Vendedor y Territorio</h3>
+                  <span class="card-subtitle"
+                    >Apertura de ingresos por territorio asignado</span
+                  >
+                </div>
+                <div class="chart-container">
+                  <canvas id="chart-salesperson-territory"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tabla de Mejores Clientes -->
+            <div class="dashboard-card table-card">
+              <div class="card-header">
+                <h3>Top 15 Clientes de Mayor Valor</h3>
+                <span class="card-subtitle"
+                  >Ranking de clientes corporativos y consumidores finales</span
+                >
+              </div>
+              <div class="table-container">
+                <table id="table-top-customers">
+                  <thead>
+                    <tr>
+                      <th>Rango</th>
+                      <th>Cliente</th>
+                      <th>Tipo Cliente</th>
+                      <th>Empresa</th>
+                      <th>Volumen Comprado</th>
+                      <th>Ingresos Totales</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Filas dinámicas -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
