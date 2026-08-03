@@ -4,7 +4,7 @@
 
 ### Panel Principal
 
-![Dashboard Principal](images/dashboard-main.png)
+![Dashboard Principal](images/Captura%20de%20pantalla%202026-08-02%20225518.png)
 
 _Vista general del dashboard ejecutivo de ventas_
 
@@ -12,7 +12,7 @@ _Vista general del dashboard ejecutivo de ventas_
 
 ### Análisis de Ventas y Productos
 
-![Gráficos de Ventas](images/dashboard-charts.png)
+![Gráficos de Ventas](images/Captura%20de%20pantalla%202026-08-02%20225607.png)
 
 _Gráficos interactivos de ventas por categoría y tendencias_
 
@@ -20,7 +20,7 @@ _Gráficos interactivos de ventas por categoría y tendencias_
 
 ### Ranking de Vendedores
 
-![Leaderboard de Vendedores](images/dashboard-leaders.png)
+![Leaderboard de Vendedores](images/Captura%20de%20pantalla%202026-08-02%20225640.png)
 
 _Top vendedores y distribución por territorio_
 
