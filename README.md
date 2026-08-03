@@ -1,6 +1,4 @@
-================================================================================
-📊 ADVENTUREWORKS SALESLT - EXECUTIVE SALES DASHBOARD
-================================================================================
+
 Dashboard interactivo de ventas ejecutivas con Data Warehouse en modelo estrella (Kimball)
 
 ================================================================================
@@ -35,7 +33,7 @@ El dashboard cuenta con filtros interactivos, gráficos dinámicos y una interfa
 moderna con diseño Glassmorphic Dark Mode.
 
 ================================================================================
-🚀 TECNOLOGÍAS UTILIZADAS
+ TECNOLOGÍAS UTILIZADAS
 ================================================================================
 
 Capa                | Tecnología                    | Versión
@@ -50,7 +48,7 @@ Gráficos            | Chart.js (CDN)                | 4.x
 Control de Versiones| Git + GitHub                  | -
 
 ================================================================================
-🏗️ ESTRUCTURA DEL DATA WAREHOUSE
+ESTRUCTURA DEL DATA WAREHOUSE
 ================================================================================
 
 El modelo estrella implementado en el esquema dw incluye:
@@ -83,14 +81,14 @@ DIAGRAMA DEL MODELO:
 +-------------+
 
 ================================================================================
-🌐 DEMO EN VIVO
+ DEMO EN VIVO
 ================================================================================
 
-🔗 Dashboard Funcional: https://tudashboard.somee.com
+Dashboard Funcional: https://tudashboard.somee.com
 (Reemplaza con tu URL real cuando esté desplegado)
 
 ================================================================================
-🛠️ INSTRUCCIONES DE EJECUCIÓN LOCAL
+ INSTRUCCIONES DE EJECUCIÓN LOCAL
 ================================================================================
 
 PRERREQUISITOS:
@@ -140,7 +138,7 @@ PRERREQUISITOS:
    └── README.md              # Este archivo
 
 ================================================================================
-📊 REPORTES DISPONIBLES
+ REPORTES DISPONIBLES
 ================================================================================
 
 1. RENDIMIENTO GEOGRÁFICO Y POR TIENDA
@@ -160,7 +158,7 @@ PRERREQUISITOS:
    - Clientes: Ranking de los 15 principales clientes corporativos (B2B) y de compra directa (B2C)
 
 ================================================================================
-🖥️ VISTA PREVIA DEL DASHBOARD
+ VISTA PREVIA DEL DASHBOARD
 ================================================================================
 
 PANEL PRINCIPAL:
@@ -198,7 +196,7 @@ CADENA DE CONEXIÓN COMPLETA:
 workstation id=Adventure2025Fran.mssql.somee.com;packet size=4096;user id=francisco_md_c_SQLLogin_1;pwd=w8ii6zmztb;data source=Adventure2025Fran.mssql.somee.com;persist security info=False;initial catalog=Adventure2025Fran;TrustServerCertificate=True
 
 ================================================================================
-📧 CONTACTO
+ CONTACTO
 ================================================================================
 
 - Autor: Francisco M.D.
@@ -207,11 +205,11 @@ workstation id=Adventure2025Fran.mssql.somee.com;packet size=4096;user id=franci
 - Email: tu-email@ejemplo.com
 
 ================================================================================
-⚠️ NOTAS IMPORTANTES
+ NOTAS IMPORTANTES
 ================================================================================
 
 SEGURIDAD:
-🔒 Las credenciales de la base de datos NO deberían estar en el README en un 
+ Las credenciales de la base de datos NO deberían estar en el README en un 
 proyecto real. Considera usar:
 - Variables de entorno (.env)
 - Azure Key Vault o similar
@@ -224,20 +222,4 @@ DESPLIEGUE:
   ubicación
 - Comprueba que todos los endpoints de la API funcionen correctamente
 
-MEJORAS FUTURAS:
-[ ] Implementar autenticación de usuarios
-[ ] Añadir más filtros interactivos (fechas, categorías)
-[ ] Exportar reportes a PDF/Excel
-[ ] Actualizar datos en tiempo real con WebSockets
-[ ] Migrar a Docker para facilitar el despliegue
 
-================================================================================
-📄 LICENCIA
-================================================================================
-
-Este proyecto es de uso educativo y no tiene una licencia específica asignada.
-
-================================================================================
-¡Gracias por visitar el proyecto! ⭐ Si te ha sido útil, no olvides darle una 
-estrella en GitHub.
-================================================================================
